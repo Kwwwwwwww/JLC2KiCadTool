@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jlc2kicad-tool"
+version = "0.3.0"
+description = "EasyEDA Pro .epro2 Python direct writer with stock KiCad verification"
+requires-python = ">=3.11"
+dependencies = ["sexpdata>=1.0.2,<2", "shapely>=2.1", "numpy", "gerbonara==1.6.3"]
+
+[project.optional-dependencies]
+models3d = ["cadquery-ocp==7.7.2"]
+
+[project.scripts]
+jlc2kicad-tool = "jlc2kicad_tool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"jlc2kicad_tool.native" = ["precision_launcher.ps1"]

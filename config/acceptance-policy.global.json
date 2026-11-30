@@ -1,0 +1,35 @@
+{
+  "schema": "jlc2kicad-acceptance-policy-global/v1",
+  "checks": {
+    "silk_over_copper": [
+      {"condition": "check_type", "classification": "KICAD_ONLY", "basis": "User-approved KiCad silk over exposed copper check"},
+      {"condition": "matching_local_silk_and_mask_exposure", "classification": "KICAD_ONLY", "additional_classifications": ["SOURCE_MFG_CONFIRMED"], "basis": "Source silk covers exposed source copper and local mask plus silk XOR is at most 0.01 mm²"}
+    ],
+    "annular_width": [
+      {"condition": "manufacturing_pad_diameter_equals_drill", "classification": "KICAD_ONLY", "additional_classifications": ["SOURCE_MFG_CONFIRMED"], "basis": "Uniquely matched source flying-probe pad has equal positive pad and drill diameters"}
+    ],
+    "solder_mask_bridge": [
+      {"condition": "matching_source_opening_exposes_multiple_source_nets", "classification": "KICAD_ONLY", "additional_classifications": ["SOURCE_MFG_CONFIRMED"], "basis": "KiCad checks a single mask aperture for exposure of multiple copper nets. The V2 rule inventory defines mask expansion independently; local Gerber agreement alone does not establish a source DRC violation."}
+    ],
+    "track_dangling": [
+      {"condition": "both_endpoints_in_one_fixed_source_copper_graphic", "classification": "KICAD_ONLY", "basis": "KiCad 10.0.6 connectivity_data.cpp counts one endpoint for a fixed copper shape covering both endpoints"}
+    ],
+    "missing_footprint": [
+      {"condition": "component_present_only_in_source_schematic", "classification": "SOURCE_CONFIRMED", "basis": "Component exists in the declared source sheets and its identity has no source PCB counterpart"}
+    ],
+    "extra_footprint": [
+      {"condition": "component_present_only_in_source_pcb", "classification": "SOURCE_CONFIRMED", "basis": "Source PCB identity has no counterpart in the declared source schematic"},
+      {"condition": "extra_source_pcb_instance_for_one_schematic_identity", "classification": "SOURCE_CONFIRMED", "basis": "Two source PCB component records claim the same single schematic instance"},
+      {"condition": "source_symbol_and_footprint_use_incompatible_pin_numbers", "classification": "SOURCE_CONFIRMED", "basis": "The source symbol and footprint have incompatible pin numbers and the PCB footprint still has no schematic path"}
+    ],
+    "source_footprint_association": [
+      {"condition": "component_present_only_in_source_schematic", "classification": "SOURCE_CONFIRMED", "basis": "Only the source schematic defines this component identity"},
+      {"condition": "component_present_only_in_source_pcb", "classification": "SOURCE_CONFIRMED", "basis": "Only the source PCB defines this component identity"},
+      {"condition": "extra_source_pcb_instance_for_one_schematic_identity", "classification": "SOURCE_CONFIRMED", "basis": "A source PCB instance is in excess of the single corresponding source symbol"},
+      {"condition": "source_symbol_and_footprint_use_incompatible_pin_numbers", "classification": "SOURCE_CONFIRMED", "basis": "Paired source components have incompatible authored symbol pin and PCB footprint pad numbers"}
+    ],
+    "copper_sliver": [
+      {"condition": "source_feature_and_vertex_roundtrip_verified", "classification": "SOURCE_RECORD_FAITHFUL", "severity": "warning", "basis": "The triggering feature is reproduced from the source record within the declared chord tolerance, with vertex verification and independently documented source Gerber expression"}
+    ]
+  }
+}

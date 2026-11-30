@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "kicad": {
+    "runtime_root": "../runtime/kicad-10.0"
+  },
+  "python": {
+    "home": "../runtime/kicad_nightly_R/python",
+    "vendor": "../runtime/kicad_nightly_R/vendor"
+  }
+}

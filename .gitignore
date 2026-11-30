@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.kicad_runtime/
+/out/
+
+.venv/
+*.egg-info/
